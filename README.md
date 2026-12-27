@@ -1,6 +1,6 @@
 # Hermetic Crafter Import
 
-A Foundry VTT module for the [arm5e](https://foundryvtt.com/packages/arm5e) system (Ars Magica 5th Edition). It imports a character that was shared online in [Hermetic Crafter](https://pewterrook.com/hermetic_crafter/info/) as a new actor.
+A Foundry VTT module for the [arm5e](https://foundryvtt.com/packages/arm5e) system (Ars Magica 5th Edition). It imports a character from [Hermetic Crafter](https://pewterrook.com/hermetic_crafter/info/): with the ID of a character that was shared online, or from an exported file.
 
 This is an unofficial, fan-made tool.
 
@@ -16,9 +16,9 @@ Then enable the module in a world that uses the arm5e system.
 
 ## Use
 
-1. In Hermetic Crafter, open the character and select **Share online**. The app gives an ID.
+1. In Hermetic Crafter, open the character and select **Share online**. The app gives an ID. Or select **Export file**: the app saves a file with the extension `.arm5.json`.
 2. In Foundry, open the **Actors** tab and select **Hermetic Crafter**.
-3. Type the ID or the link, and select **Import**.
+3. Type the ID or the link, or paste the text of the file, or choose the file. Then select **Import**.
 
 The module makes a new actor and shows a report. The report has three parts:
 
@@ -26,15 +26,35 @@ The module makes a new actor and shows a report. The report has three parts:
 - Entries that are not in the arm5e compendia. They have the text of Hermetic Crafter.
 - Data that arm5e has no place for.
 
-The user must have the Foundry permission to create actors. In a macro: `game.modules.get("hermetic-crafter-import").api.importShared("412533")`.
+The user must have the Foundry permission to create actors. A user without this permission can import into an empty actor.
+
+### Import into an empty actor
+
+By default, players cannot create actors in Foundry. They can import in this way:
+
+1. The GM creates an actor of the type "Player character" and makes the player its owner.
+2. The player opens the actor sheet and selects **Import from Hermetic Crafter** in its title bar.
+
+The button is there only while the actor has no items and no active effects. The import replaces the name and the values of the actor. Its picture, folder and permissions stay.
+
+### In a macro
+
+```
+const { importShared, updateActor } = game.modules.get("hermetic-crafter-import").api;
+await importShared("412533");        // an ID, a link, or the text of an exported file
+await importShared("412533", actor); // into this empty actor
+await updateActor(actor);
+```
 
 ## Update an actor
 
-The sheet of an imported actor has the button **Update from Hermetic Crafter** with the ID in its title bar.
+The sheet of an imported actor has the button **Update from Hermetic Crafter** in its title bar. If the character was shared online, the button shows the ID.
 
 1. In Hermetic Crafter, open **Share online** for the character and select **Update the copy**. The ID stays the same.
 2. In Foundry, select the button on the actor sheet. The module shows a list of the changes.
 3. Select **Update**.
+
+For an actor from a file, the button asks for a new file. It also takes an ID. Then the actor keeps this ID for the next update.
 
 The update writes only what changed in Hermetic Crafter after the last import. Everything else on the actor stays: wounds, XP from play, own items, texts and pictures. If a value changed in Foundry too, the list shows it separately, because the update replaces it. An imported item that you deleted in Foundry stays deleted.
 
@@ -68,7 +88,7 @@ An actor from version 0.1.0 of the module has no copy of its import. Its first u
 
 ## Privacy
 
-The module sends one request to `pewterrook.com` for each import: a GET with the ID of the character. It sends no data from the world.
+For each import or update with an ID, the module sends one request to `pewterrook.com`: a GET with the ID of the character. It sends no data from the world. An import from a file or from pasted text sends nothing.
 
 ## Faults and questions
 
