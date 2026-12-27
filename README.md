@@ -28,6 +28,20 @@ The module makes a new actor and shows a report. The report has three parts:
 
 The user must have the Foundry permission to create actors. In a macro: `game.modules.get("hermetic-crafter-import").api.importShared("412533")`.
 
+## Update an actor
+
+The sheet of an imported actor has the button **Update from Hermetic Crafter** with the ID in its title bar.
+
+1. In Hermetic Crafter, open **Share online** for the character and select **Update the copy**. The ID stays the same.
+2. In Foundry, select the button on the actor sheet. The module shows a list of the changes.
+3. Select **Update**.
+
+The update writes only what changed in Hermetic Crafter after the last import. Everything else on the actor stays: wounds, XP from play, own items, texts and pictures. If a value changed in Foundry too, the list shows it separately, because the update replaces it. An imported item that you deleted in Foundry stays deleted.
+
+If you import a character that is in the world already, the module asks if you want to update the actor or make another one. This also works when the character has a new ID.
+
+An actor from version 0.1.0 of the module has no copy of its import. Its first update sets all values that are different from Hermetic Crafter.
+
 ## Requirements
 
 - Foundry VTT 13.351 or later. Tested with 14.371.
@@ -45,7 +59,8 @@ The user must have the Foundry permission to create actors. In a macro: `game.mo
 
 ## Limits
 
-- Each import makes a new actor. The module does not update an earlier import.
+- arm5e counts only the Load of the active weapon set. Hermetic Crafter also counts the other carried items. So the Encumbrance can be different.
+- arm5e counts armor only if it is in the active weapon set. If the character has armor but no weapon set, make a weapon set in Hermetic Crafter first.
 - The module does not import covenants. It writes only the name of the covenant.
 - Magical effects of items are text in the item description.
 - arm5e 3.0.1.23 shows a wrong casting total on the sheet for a spell with a Form requisite, because of a fault in its function `_computeCastingTotal`. The imported data is correct.
