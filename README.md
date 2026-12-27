@@ -61,5 +61,5 @@ Write an [issue](https://github.com/Rokkantparaszt/hermetic-crafter-foundry/issu
 
 ## Licences
 
+- The program code is under the MIT licence. See `LICENSE`.
 - The rules data in `main.js` is under CC BY-SA 4.0. See `ATTRIBUTION.md` and `RULES-LICENSE.md`.
-- The program code has no licence for reuse at this time.
